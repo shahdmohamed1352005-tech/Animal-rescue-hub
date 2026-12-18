@@ -1,0 +1,17 @@
+{
+  "name": "animal-rescue-hub",
+  "version": "1.0.0",
+  "description": "A ServiceHub web application for CSE362c (Fall 2026) that helps local animal rescues publish animals needing foster/adoption homes, collect validated foster applications, and manage review workflows through a protected coordinator dashboard.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server/server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}

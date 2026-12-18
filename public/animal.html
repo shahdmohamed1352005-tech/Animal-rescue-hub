@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animal Profile & Apply — Paws & Haven</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Paws & Haven Home">
+        <span class="brand-mark" aria-hidden="true">🐾</span>
+        <span class="brand-text">Paws & Haven</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html" class="nav-link">Browse Animals</a>
+        <a href="login.html" class="nav-link">Coordinator Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container page-content">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">← Back to all animals</a>
+    </nav>
+
+    <div class="detail-layout">
+      <!-- Animal Profile (populated by JS) -->
+      <article id="animal-profile" class="profile-card">
+        <div class="profile-media">
+          <img id="animal-image" src="" alt="Animal photo">
+          <span id="animal-status-badge" class="badge badge-available">Available</span>
+        </div>
+        <div class="profile-body">
+          <h1 id="animal-name">Milo</h1>
+          <p id="animal-subtitle" class="profile-subtitle">Mixed Breed Dog · 2 years old</p>
+
+          <p id="animal-description" class="profile-description">
+            Calm, affectionate, and eager to learn. Milo does best in a peaceful home with
+            regular daily walks and someone who enjoys a loyal couch companion.
+          </p>
+
+          <dl class="spec-grid">
+            <div>
+              <dt>Species</dt>
+              <dd id="animal-species">Dog</dd>
+            </div>
+            <div>
+              <dt>Age</dt>
+              <dd id="animal-age">2 years</dd>
+            </div>
+            <div>
+              <dt>Medical Needs</dt>
+              <dd id="animal-medical">Up to date on vaccines; no special meds</dd>
+            </div>
+            <div>
+              <dt>Intake Date</dt>
+              <dd id="animal-intake">Nov 12, 2026</dd>
+            </div>
+          </dl>
+
+          <div id="adopted-notice" class="notice notice-warning" hidden>
+            <strong>Applications Closed:</strong> This animal has already been adopted and is no
+            longer accepting new foster or adoption requests.
+          </div>
+        </div>
+      </article>
+
+      <!-- Foster / Adoption Application Form (J2) -->
+      <section class="form-card" aria-labelledby="apply-heading">
+        <h2 id="apply-heading">Submit a Foster / Adoption Request</h2>
+        <p class="form-intro">
+          Please complete all required fields. Our rescue coordinator will review your request
+          and reach out with next steps.
+        </p>
+
+        <div id="form-feedback" class="notice" role="status" aria-live="polite" hidden></div>
+
+        <form id="application-form">
+            <input type="hidden" id="animal-id" name="animalId" value="">
+  
+            <div class="field-group">
+              <label for="applicant-name">Full Name <span class="required">*</span></label>
+              <input
+                type="text"
+                id="applicant-name"
+                name="applicantName"
+                required
+                minlength="2"
+                maxlength="80"
+                pattern="[A-Za-z\s'-]+"
+                title="Enter your full name using letters, spaces, hyphens, or apostrophes only."
+                placeholder="e.g., Sara Ahmed"
+                autocomplete="name"
+              >
+            </div>
+  
+            <div class="form-row">
+              <div class="field-group">
+                <label for="applicant-email">Email Address <span class="required">*</span></label>
+                <input
+                  type="email"
+                  id="applicant-email"
+                  name="email"
+                  required
+                  maxlength="120"
+                  pattern="[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}"
+                  title="Enter a valid email address (e.g., name@example.com)."
+                  placeholder="name@example.com"
+                  autocomplete="email"
+                >
+              </div>
+  
+              <div class="field-group">
+                <label for="applicant-phone">Phone Number <span class="required">*</span></label>
+                <input
+                  type="tel"
+                  id="applicant-phone"
+                  name="phone"
+                  required
+                  inputmode="tel"
+                  pattern="\+?[0-9\s\-]{8,15}"
+                  title="Enter a valid phone number (8 to 15 digits; +, spaces, and dashes allowed)."
+                  placeholder="+20 100 123 4567"
+                  autocomplete="tel"
+                >
+              </div>
+            </div>
+  
+            <div class="form-row">
+              <div class="field-group">
+                <label for="home-type">Living Arrangement <span class="required">*</span></label>
+                <select id="home-type" name="homeType" required>
+                  <option value="">Select an option</option>
+                  <option value="House with yard">House with fenced yard</option>
+                  <option value="House no yard">House without yard</option>
+                  <option value="Apartment">Apartment / Condo</option>
+                </select>
+              </div>
+  
+              <div class="field-group">
+                <label for="request-type">Request Type <span class="required">*</span></label>
+                <select id="request-type" name="applicationType" required>
+                 <option value="">Select an option</option>
+                  <option value="Foster">Short-term Foster</option>
+                   <option value="Adoption">Permanent Adoption</option>
+                    </select>
+              </div>
+            </div>
+  
+            <div class="field-group">
+              <label for="experience">Experience, Schedule & Other Pets <span class="required">*</span></label>
+              <textarea
+                id="experience"
+                name="experience"
+                rows="4"
+                required
+                minlength="15"
+                maxlength="1000"
+                placeholder="Tell us about your daily schedule, any existing pets, and allergies (at least 15 characters)..."
+              ></textarea>
+            </div>
+  
+            <p class="form-note">
+              Your email and phone number are protected and only visible to authorized rescue coordinators.
+            </p>
+  
+            <button type="submit" id="submit-application-btn" class="btn btn-primary btn-block">
+              Submit Application
+            </button>
+          </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Paws & Haven</strong> — Local Animal Rescue & Foster Request Hub</p>
+      <p class="footer-note">CSE362c / CSE5531 · Fall 2026</p>
+    </div>
+  </footer>
+  <script src="js/api.js"></script>
+<script src="js/state.js"></script>
+<script src="js/apply.js"></script>
+</body>
+</html>

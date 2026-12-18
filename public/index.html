@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paws & Haven — Local Animal Rescue & Foster Hub</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Paws & Haven Home">
+        <span class="brand-mark" aria-hidden="true">🐾</span>
+        <span class="brand-text">Paws & Haven</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html" class="nav-link active" aria-current="page">Browse Animals</a>
+        <a href="login.html" class="nav-link">Coordinator Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero">
+      <div class="container hero-inner">
+        <p class="eyebrow">Local Foster & Adoption Network</p>
+        <h1>Every gentle pause deserves a safe place to land.</h1>
+        <p class="hero-copy">
+          Browse animals currently waiting for short-term foster care or forever homes.
+          Filter by species, status, or medical needs, and submit an application in minutes.
+        </p>
+      </div>
+    </section>
+
+    <section class="container controls-section" aria-label="Search and filter animals">
+      <form id="filter-form" class="filter-bar" role="search">
+        <div class="field-group field-search">
+          <label for="search-input">Search by name or breed</label>
+          <input
+            type="search"
+            id="search-input"
+            name="q"
+            placeholder="e.g., Milo, Golden Retriever, Tabby..."
+            autocomplete="off"
+          >
+        </div>
+
+        <div class="field-group">
+          <label for="species-filter">Species</label>
+          <select id="species-filter" name="species">
+            <option value="">All species</option>
+            <option value="Dog">Dogs</option>
+            <option value="Cat">Cats</option>
+            <option value="Rabbit">Rabbits</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="status-filter">Status</label>
+          <select id="status-filter" name="status">
+            <option value="">All statuses</option>
+            <option value="Available">Available</option>
+            <option value="Pending">Pending Review</option>
+            <option value="Fostered">In Foster</option>
+            <option value="Adopted">Adopted</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="medical-filter">Medical Needs</label>
+          <select id="medical-filter" name="medical">
+            <option value="">Any</option>
+            <option value="None">No special needs</option>
+            <option value="Special">Requires care / meds</option>
+          </select>
+        </div>
+
+        <div class="filter-actions">
+          <button type="reset" id="reset-filters-btn" class="btn btn-secondary">Reset</button>
+        </div>
+      </form>
+
+      <div class="results-meta" aria-live="polite">
+        <p id="results-count">Showing available animals</p>
+      </div>
+    </section>
+
+    <section class="container animals-section" aria-label="Animals list">
+      <!-- JavaScript renders live animal cards inside #animal-grid -->
+      <div id="animal-grid" class="animal-grid">
+        <article class="animal-card">
+          <div class="card-media">
+            <img src="images/milo the dog.jpg" alt="Milo, a small brown and white dog sitting on a park bench">
+            <span class="badge badge-available">Available</span>
+          </div>
+          <div class="card-body">
+            <div class="card-header">
+              <h2>Milo</h2>
+              <span class="card-meta">Dog · 2 yrs</span>
+            </div>
+            <p class="card-summary">
+              Calm, house-trained mixed breed who loves quiet afternoon walks and cozy blankets.
+            </p>
+            <dl class="card-details">
+              <div>
+                <dt>Size</dt>
+                <dd>Medium</dd>
+              </div>
+              <div>
+                <dt>Medical</dt>
+                <dd>Vaccinated</dd>
+              </div>
+            </dl>
+            <a href="animal.html?id=1" class="btn btn-primary btn-block">View Profile & Apply</a>
+          </div>
+        </article>
+
+        <article class="animal-card">
+          <div class="card-media">
+            <img src="images/cat.jpg" alt="Luna, a tabby cat sitting on a grey sofa">
+            <span class="badge badge-pending">Pending</span>
+          </div>
+          <div class="card-body">
+            <div class="card-header">
+              <h2>Luna</h2>
+              <span class="card-meta">Cat · 1 yr</span>
+            </div>
+            <p class="card-summary">
+              Curious domestic shorthair who gets along well with gentle kids and sunny windowsills.
+            </p>
+            <dl class="card-details">
+              <div>
+                <dt>Size</dt>
+                <dd>Small</dd>
+              </div>
+              <div>
+                <dt>Medical</dt>
+                <dd>Spayed</dd>
+              </div>
+            </dl>
+            <a href="animal.html?id=2" class="btn btn-primary btn-block">View Profile & Apply</a>
+          </div>
+        </article>
+
+        <article class="animal-card">
+          <div class="card-media">
+            <img src="images/clover the rabbit.jpg" alt="Clover, a lop-eared brown and white rabbit resting on hay">
+            <span class="badge badge-adopted">Adopted</span>
+          </div>
+          <div class="card-body">
+            <div class="card-header">
+              <h2>Clover</h2>
+              <span class="card-meta">Rabbit · 3 yrs</span>
+            </div>
+            <p class="card-summary">
+              Gentle lop-eared rabbit who found her forever home last week.
+            </p>
+            <dl class="card-details">
+              <div>
+                <dt>Size</dt>
+                <dd>Small</dd>
+              </div>
+              <div>
+                <dt>Medical</dt>
+                <dd>Special Diet</dd>
+              </div>
+            </dl>
+            <a href="animal.html?id=3" class="btn btn-outline btn-block">View Profile</a>
+          </div>
+        </article>
+      </div>
+
+      <div id="empty-state" class="empty-state" hidden>
+        <h2>No animals match your filters</h2>
+        <p>Try clearing your search term or selecting a different species or status.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Paws & Haven</strong> — Local Animal Rescue & Foster Request Hub</p>
+      <p class="footer-note">Done by Mairam Mohamed and Shahd Mohamed</p>
+    </div>
+  </footer>
+  <script src="js/api.js"></script>
+<script src="js/state.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/browse.js"></script>
+</body>
+</html>

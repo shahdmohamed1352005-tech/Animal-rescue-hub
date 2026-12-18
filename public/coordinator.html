@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coordinator Dashboard — Paws & Haven</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Paws & Haven Home">
+        <span class="brand-mark" aria-hidden="true">🐾</span>
+        <span class="brand-text">Paws & Haven</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html" class="nav-link">Public Site</a>
+        <a href="coordinator.html" class="nav-link active" aria-current="page">Dashboard</a>
+        <button type="button" id="logout-btn" class="btn btn-secondary btn-sm">Log Out</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container page-content">
+    <div class="dashboard-header">
+      <div>
+        <p class="eyebrow">Coordinator Workspace</p>
+        <h1>Rescue Operations Dashboard</h1>
+      </div>
+      <div id="dashboard-feedback" class="notice" role="status" aria-live="polite" hidden></div>
+    </div>
+
+    <!-- Summary Metrics -->
+    <section class="stats-grid" aria-label="Overview metrics">
+      <div class="stat-card">
+        <span class="stat-label">Total Animals</span>
+        <strong id="stat-total-animals" class="stat-value">—</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Available</span>
+        <strong id="stat-available" class="stat-value">—</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Pending Applications</span>
+        <strong id="stat-pending-apps" class="stat-value">—</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Adopted</span>
+        <strong id="stat-adopted" class="stat-value">—</strong>
+      </div>
+    </section>
+
+    <!-- J3: Applications Review Table -->
+    <section class="panel" aria-labelledby="apps-heading">
+      <div class="panel-header">
+        <h2 id="apps-heading">Incoming Foster & Adoption Applications</h2>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Applicant</th>
+              <th>Animal</th>
+              <th>Type</th>
+              <th>Home & Notes</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="applications-tbody">
+            <tr>
+              <td colspan="6" class="table-empty">Loading applications...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- CRUD: Manage Animals + Add New Animal -->
+    <div class="split-panels">
+      <section class="panel" aria-labelledby="animals-manage-heading">
+        <div class="panel-header">
+          <h2 id="animals-manage-heading">Manage Animals</h2>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Species</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="animals-tbody">
+              <tr>
+                <td colspan="4" class="table-empty">Loading animals...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="add-animal-heading">
+        <div class="panel-header">
+          <h2 id="add-animal-heading">Add New Animal</h2>
+        </div>
+        <form id="add-animal-form" class="panel-form">
+          <div class="field-group">
+            <label for="new-animal-name">Name <span class="required">*</span></label>
+            <input type="text" id="new-animal-name" name="name" required>
+          </div>
+
+          <div class="form-row">
+            <div class="field-group">
+              <label for="new-animal-species">Species <span class="required">*</span></label>
+              <select id="new-animal-species" name="species" required>
+                <option value="Dog">Dog</option>
+                <option value="Cat">Cat</option>
+                <option value="Rabbit">Rabbit</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="new-animal-age">Age <span class="required">*</span></label>
+              <input type="text" id="new-animal-age" name="age" placeholder="e.g., 2 yrs" required>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="new-animal-medical">Medical Needs <span class="required">*</span></label>
+            <input type="text" id="new-animal-medical" name="medical" required minlength="2" maxlength="120" placeholder="e.g., Vaccinated, None">
+          </div>
+
+          <div class="field-group">
+            <label for="new-animal-description">Short Bio <span class="required">*</span></label>
+            <textarea id="new-animal-description" name="description" rows="3" required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Add Animal</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Paws & Haven</strong> — Local Animal Rescue & Foster Request Hub</p>
+      <p class="footer-note">CSE362c / CSE5531 · Fall 2026</p>
+    </div>
+  </footer>
+  <script src="js/api.js"></script>
+<script src="js/coordinator.js"></script>
+</body>
+</html>

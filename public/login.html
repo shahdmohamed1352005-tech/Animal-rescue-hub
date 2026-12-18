@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coordinator Login — Paws & Haven</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="page-centered">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Paws & Haven Home">
+        <span class="brand-mark" aria-hidden="true">🐾</span>
+        <span class="brand-text">Paws & Haven</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html" class="nav-link">Browse Animals</a>
+        <a href="login.html" class="nav-link active" aria-current="page">Coordinator Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="auth-wrapper">
+    <section class="auth-card" aria-labelledby="login-heading">
+      <p class="eyebrow">Staff Access</p>
+      <h1 id="login-heading">Coordinator Sign In</h1>
+      <p class="form-intro">
+        Sign in to review foster applications, update animal statuses, and manage shelter records.
+      </p>
+
+      <div id="login-error" class="notice notice-error" role="alert" hidden></div>
+
+      <form id="login-form">
+        <div class="field-group">
+          <label for="login-username">Username</label>
+          <input type="text" id="login-username" name="username" required autocomplete="username">
+        </div>
+
+        <div class="field-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" name="password" required autocomplete="current-password">
+        </div>
+
+        <button type="submit" id="login-submit-btn" class="btn btn-primary btn-block">
+          Sign In
+        </button>
+      </form>
+
+      <p class="auth-back">
+        <a href="index.html">← Return to public animal listings</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Paws & Haven</strong> — Local Animal Rescue & Foster Request Hub</p>
+      <p class="footer-note">CSE362c / CSE5531 · Fall 2026</p>
+    </div>
+  </footer>
+</body>
+</html>
